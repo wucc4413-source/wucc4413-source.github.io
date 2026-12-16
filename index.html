@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b16">
+  <meta name="description" content="吴成城的个人作品集。设计、电商运营与视频制作。">
+  <title>吴成城 · 个人作品集</title>
+  <link rel="preload" href="assets/starry-night.webp" as="image">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #080b16;
+      --moon: #eeeaf9;
+      --lavender: #c6bde9;
+      --gold: #dbc99a;
+      --muted: #dbd8e6;
+      --line: rgb(238 234 249 / .27);
+      --side: max(clamp(1.25rem, 4.6vw, 4.5rem), env(safe-area-inset-left));
+      --right: max(clamp(1.25rem, 4.6vw, 4.5rem), env(safe-area-inset-right));
+      --type: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --nav-height: clamp(3.75rem, 7.5vh, 4.65rem);
+      --ease: cubic-bezier(.21, .67, .23, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--ink); }
+    body { margin: 0; color: var(--moon); font: 1rem/1.7 var(--type); }
+    h1, h2, h3, p, figure, dl, dd { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; }
+    img, video { display: block; width: 100%; }
+    :focus-visible { outline: 2px solid var(--moon); outline-offset: 5px; }
+    .skip {
+      position: fixed;
+      z-index: 6;
+      top: .75rem;
+      left: var(--side);
+      background: var(--moon);
+      color: var(--ink);
+      padding: .55rem .9rem;
+      transform: translateY(-180%);
+    }
+    .skip:focus { transform: none; }
+
+    .backdrop { position: fixed; inset: 0; z-index: -2; overflow: hidden; background: var(--ink); }
+    .painting {
+      position: absolute;
+      inset: 0;
+      opacity: .52;
+      transform: translate3d(var(--move-x, 0px), var(--move-y, 0px), 0) scale(1.045);
+      background: url("assets/starry-night.webp") 54% 50% / cover no-repeat;
+      transition: opacity .65s var(--ease), transform .75s var(--ease);
+    }
+    .painting video { width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; }
+    .backdrop::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 54% 43%, rgb(8 11 22 / .12), rgb(8 11 22 / .33) 62%, rgb(8 11 22 / .72) 100%),
+        linear-gradient(180deg, rgb(8 11 22 / .62), transparent 27%, transparent 52%, rgb(8 11 22 / .79));
+    }
+    .exploring .painting { opacity: .67; }
+    .reading .painting { opacity: .29; }
+    .film-wash {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      pointer-events: none;
+      background: var(--ink);
+      animation: wash .95s var(--ease) both;
+    }
+    @keyframes wash { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(.85rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .arrive { animation: arrive 1.15s var(--ease) var(--delay, .35s) both; }
+    .wide { margin-left: var(--side); margin-right: var(--right); }
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: calc(var(--nav-height) + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) var(--right) 0 var(--side);
+      gap: clamp(.45rem, 2vw, 1.8rem);
+      text-shadow: 0 1px .6rem #080b16;
+    }
+    .header nav, .header-end, .footer nav { display: flex; align-items: center; }
+    .header .work-nav { gap: clamp(.1rem, 1vw, .85rem); }
+    .work-nav .nav-button:first-child { padding-inline-start: 0; }
+    .header .profile-nav { gap: clamp(.75rem, 2vw, 1.8rem); }
+    .header-end { gap: clamp(.55rem, 2vw, 1.85rem); }
+    .jump-link, .nav-button {
+      display: inline-grid;
+      place-items: center;
+      min-height: 2.75rem;
+      font-size: .875rem;
+      white-space: nowrap;
+    }
+    .nav-button {
+      padding-inline: clamp(.35rem, 1vw, .9rem);
+      border: 0;
+      background: none;
+      cursor: pointer;
+    }
+    .jump-link:hover, .nav-button:hover { color: var(--gold); }
+    .home-link {
+      display: inline-grid;
+      place-items: center;
+      min-height: 2.5rem;
+      padding-inline: clamp(.58rem, 1.2vw, 1rem);
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      color: var(--moon);
+      font-size: .84rem;
+      white-space: nowrap;
+      transition: color .25s var(--ease), background .25s var(--ease);
+    }
+    .home-link:hover { background: var(--moon); color: var(--ink); }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding-block: 7rem max(clamp(1.15rem, 4vh, 3rem), env(safe-area-inset-bottom));
+    }
+    .hero-center {
+      align-self: center;
+      justify-self: center;
+      text-align: center;
+      padding: clamp(2.2rem, 5.4vh, 4rem) 1.2rem;
+    }
+    .hero-center h1 {
+      font: 650 clamp(5rem, 11.3vw, 11rem)/1.03 var(--type);
+      text-indent: .11em;
+      letter-spacing: .11em;
+      text-shadow: 0 .12em .54em rgb(4 6 17 / .65);
+    }
+    .hero-caption {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .45rem clamp(.85rem, 2vw, 1.65rem);
+      margin-top: clamp(1.3rem, 3.3vh, 2.1rem);
+      color: var(--moon);
+      font-size: clamp(1.16rem, 1.82vw, 1.65rem);
+      font-weight: 500;
+      letter-spacing: .24em;
+    }
+    .hero-caption span[lang] {
+      border-inline-start: 1px solid var(--line);
+      padding-inline-start: clamp(.85rem, 2vw, 1.65rem);
+      color: var(--gold);
+      font-size: .76rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .explore {
+      display: inline-grid;
+      place-items: center;
+      min-height: 3.25rem;
+      margin-top: clamp(1.3rem, 5vh, 2.7rem);
+      padding-inline: clamp(1rem, 2.3vw, 1.8rem);
+      border-radius: 99px;
+      background: var(--moon);
+      color: var(--ink);
+      box-shadow: 0 .45rem 1.5rem rgb(8 11 22 / .36);
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .045em;
+      transition: background .3s var(--ease);
+    }
+    .explore:hover, .explore:focus-visible { background: var(--gold); }
+    .hero-base { display: flex; gap: 1rem; justify-content: space-between; align-items: end; }
+    .modules { display: flex; gap: clamp(.55rem, 1.5vw, 1.25rem); }
+    .module {
+      display: grid;
+      place-items: center;
+      width: clamp(3.55rem, 6.1vw, 5.8rem);
+      aspect-ratio: 1;
+      padding: 0;
+      border: 1px solid rgb(238 234 249 / .55);
+      border-radius: 50%;
+      background: rgb(174 159 217 / .15);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      font-size: clamp(.875rem, 1.15vw, 1.04rem);
+      transition: color .28s var(--ease), background .28s var(--ease), transform .28s var(--ease);
+    }
+    .module:hover, .module:focus-visible { color: #161522; background: var(--moon); transform: translateY(-4px); }
+    .background-credit { color: var(--muted); font-size: .78rem; }
+
+    .screen {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding-block: clamp(4rem, 13vh, 9rem);
+      padding-block-start: max(clamp(4rem, 13vh, 9rem), calc(var(--nav-height) + env(safe-area-inset-top) + 1rem));
+    }
+    .screen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: var(--side);
+      right: var(--right);
+      height: 1px;
+      background: var(--line);
+    }
+    .screen-content { width: min(74rem, calc(100% - var(--side) - var(--right))); margin-inline: auto; }
+    .scroll-ready .screen-content { transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .scroll-ready .screen-content:not(.visible):not(:focus-within) { opacity: 0; transform: translateY(1.25rem); }
+    .section-kicker {
+      display: flex;
+      gap: .8rem;
+      align-items: center;
+      margin-bottom: .92rem;
+      color: var(--gold);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+    .section-kicker::before { content: ""; width: clamp(1.1rem, 2.3vw, 2.3rem); height: 1px; background: currentColor; }
+    .screen h2, .module-panel h2 {
+      font: 640 clamp(2.75rem, 5.55vw, 5.6rem)/1.1 var(--type);
+      letter-spacing: .025em;
+    }
+    .screen p:not(.section-kicker) { color: var(--muted); }
+    .about-layout { display: grid; grid-template-columns: 1.2fr minmax(15rem, .95fr); gap: clamp(1.75rem, 5.5vw, 6rem); align-items: center; }
+    .about-copy .lede { max-width: 36rem; margin-top: 1.2rem; font-size: clamp(1rem, 1.45vw, 1.17rem); line-height: 1.8; }
+    .ai-profile { border-left: 1px solid var(--gold); margin-top: 1.35rem; padding-left: 1rem; }
+    .ai-profile h3, .tools-column h3 { font-size: 1.12rem; font-weight: 650; }
+    .ai-profile p { margin-top: .4rem; max-width: 35rem; }
+    .profile-jumps { display: flex; gap: 1.4rem; margin-top: 1.5rem; }
+    .profile-jumps a { color: var(--lavender); border-bottom: 1px solid var(--line); }
+    .profile-jumps a:hover { color: var(--gold); }
+    .portrait {
+      width: min(100%, 22rem);
+      justify-self: center;
+      padding: .45rem;
+      border: 1px solid var(--line);
+      background: rgb(222 208 249 / .08);
+    }
+    .portrait img { object-fit: cover; object-position: center 35%; height: auto; aspect-ratio: 4/5; }
+    .portrait figcaption { padding: .7rem .35rem .25rem; color: var(--lavender); font-size: .875rem; letter-spacing: .13em; }
+    .list-layout { display: grid; grid-template-columns: minmax(15rem, .75fr) 1.25fr; gap: clamp(2rem, 8vw, 8rem); }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 7vw, 7rem); row-gap: 1.65rem; }
+    .skills-layout > header { grid-column: 1 / -1; }
+    .detail-list { border-top: 1px solid var(--line); }
+    .detail-list > div { padding: clamp(1.05rem, 3.1vh, 1.95rem) 0; border-bottom: 1px solid var(--line); }
+    .detail-list dt { font-size: clamp(1.15rem, 1.85vw, 1.48rem); font-weight: 600; letter-spacing: .035em; }
+    .detail-list dd { margin-top: .47rem; color: var(--muted); }
+    .tools-column .detail-list { margin-top: .65rem; }
+    .tools-column .detail-list > div { padding-block: clamp(.8rem, 2vh, 1.35rem); }
+    .tools-column .detail-list dt { font-size: 1rem; }
+    .experience-list dt { line-height: 1.35; }
+    .experience-list .history-meta { color: var(--gold); font-size: .88rem; }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      border-top: 1px solid var(--line);
+      padding-block: 1.55rem max(1.8rem, env(safe-area-inset-bottom));
+      color: var(--muted);
+      font-size: .875rem;
+    }
+    .footer nav { flex-wrap: wrap; gap: clamp(.25rem, 1.45vw, 1.2rem); }
+    .footer .home-link { margin-inline-start: clamp(.35rem, 1vw, .8rem); }
+
+    .module-panel {
+      --exhibit-base: #090d17;
+      position: fixed;
+      inset: 0;
+      isolation: isolate;
+      color: var(--moon);
+      background: var(--exhibit-base);
+      border: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    html:has(#module-panel[open]) { overflow: hidden; }
+    .module-panel[data-module="design"] { --exhibit-art: url("assets/van-gogh-rhone.webp"); --exhibit-base: #070d1b; }
+    .module-panel[data-module="operations"] { --exhibit-art: url("assets/van-gogh-terrace.webp"); --exhibit-base: #151007; --exhibit-position: 50% 44%; }
+    .module-panel[data-module="video"] { --exhibit-art: url("assets/van-gogh-wheatfield.webp"); --exhibit-base: #0b1212; }
+    .module-panel::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: .35;
+      background:
+        linear-gradient(180deg, rgb(7 10 18 / .38), transparent 43%, rgb(7 10 18 / .4)),
+        var(--exhibit-art, none) var(--exhibit-position, center) / cover no-repeat;
+    }
+    .panel-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding: max(clamp(1.1rem, 3.4vh, 2.5rem), env(safe-area-inset-top)) max(clamp(.9rem, 2.75vw, 3rem), env(safe-area-inset-right))
+        max(clamp(.65rem, 2vh, 1.25rem), env(safe-area-inset-bottom)) max(clamp(.9rem, 2.75vw, 3rem), env(safe-area-inset-left));
+    }
+    .panel-top { display: flex; flex: none; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: clamp(.8rem, 2vh, 1.3rem); }
+    .exhibit-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: clamp(.3rem, 1.8vw, 1.35rem);
+      row-gap: .1rem;
+      flex: none;
+      margin: -.45rem 0 .8rem;
+    }
+    .exhibit-nav a, .exhibit-nav button {
+      color: var(--muted);
+      min-height: 2.2rem;
+      padding-inline: .3rem;
+      font-size: .84rem;
+    }
+    .exhibit-nav [aria-current], .exhibit-nav a:hover, .exhibit-nav button:hover { color: var(--gold); }
+    .exhibit-nav [aria-current] { text-decoration: underline; text-underline-offset: .38em; }
+    .exhibit-toolbar {
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: clamp(1rem, 4vw, 4rem);
+      padding-bottom: clamp(.85rem, 2vh, 1.25rem);
+      margin-bottom: 0;
+    }
+    .exhibit-toolbar::before, .exhibit-toolbar::after {
+      position: absolute;
+      content: "";
+      pointer-events: none;
+    }
+    .exhibit-toolbar::before {
+      z-index: -1;
+      inset: -1rem -.8rem 0;
+      background: linear-gradient(180deg, rgb(10 16 30 / .55), rgb(10 16 30 / .34) 69%, transparent);
+      backdrop-filter: blur(10px);
+      mask-image: linear-gradient(#000 64%, transparent);
+    }
+    .exhibit-toolbar::after {
+      inset: auto 0 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgb(211 220 248 / .35) 24%, rgb(211 220 248 / .35) 74%, transparent);
+    }
+    .exhibit-toolbar > .close-panel { grid-column: 3; }
+    .panel-credit { margin-top: .35rem; color: var(--muted); font-size: .8rem; }
+    #panel-body { min-height: 0; flex: 1; overflow: auto; overscroll-behavior: contain; padding-block: 1rem; scroll-padding-block: 2.25rem 1rem; }
+    #panel-body.scrolled { mask-image: linear-gradient(transparent, #000 1.9rem); }
+    .module-panel h2 { font-size: clamp(1.85rem, 4.05vw, 3.5rem); }
+    .close-panel {
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: .45rem .9rem;
+      min-height: 2.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .close-panel:hover { background: var(--moon); color: var(--ink); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: center;
+    }
+    .filters[hidden] { display: none; }
+    .filter {
+      padding: .35rem .9rem;
+      min-height: 2.6rem;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: transparent;
+      cursor: pointer;
+      font-size: .875rem;
+    }
+    .filter[aria-pressed="true"], .filter:hover { color: var(--ink); background: var(--moon); }
+    .gallery-card {
+      display: grid;
+      gap: .7rem;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      color: inherit;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: start;
+    }
+    .gallery-card[hidden] { display: none; }
+    .gallery-card:hover .work-title { color: var(--gold); }
+    .gallery-card img { width: 100%; height: auto; }
+    .work-title { font-size: clamp(1rem, 1.7vw, 1.35rem); font-weight: 600; }
+    .work-description { display: block; max-width: 50rem; margin-top: .25rem; color: var(--muted); }
+    .design-exhibit { display: grid; width: min(100%, 89rem); margin-inline: auto; gap: clamp(2.5rem, 7vw, 6rem); }
+    .design-category { min-width: 0; }
+    .design-category[hidden] { display: none; }
+    .design-category + .design-category { border-top: 1px solid var(--line); padding-top: clamp(1.25rem, 3.7vw, 3.1rem); }
+    .design-exhibit.is-filtered .design-category { border-top: 0; padding-top: 0; }
+    .design-category h3 { font-size: clamp(1.25rem, 2.65vw, 2rem); margin-bottom: .85rem; }
+    .series-list { display: grid; gap: clamp(1.3rem, 3.6vw, 3rem); }
+    .rail-block { min-width: 0; }
+    .rail-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.65rem; margin-bottom: .5rem; }
+    .rail-heading h4 { margin: 0; font-size: clamp(.95rem, 1.55vw, 1.2rem); font-weight: 550; }
+    .rail-controls { display: flex; gap: .4rem; white-space: nowrap; }
+    .rail-controls[hidden] { display: none; }
+    .rail-controls .filter { min-height: 2.2rem; padding: .25rem .7rem; font-size: .79rem; }
+    .rail-controls .filter:disabled { color: var(--muted); opacity: .5; background: transparent; cursor: default; }
+    .work-rail {
+      --rail-gap: clamp(.65rem, 1.5vw, 1.25rem);
+      --tile-width: max(8.9rem, calc((100% - (var(--visible) - 1) * var(--rail-gap)) / var(--visible)));
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--tile-width);
+      gap: var(--rail-gap);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+      scrollbar-color: rgb(238 234 249 / .42) transparent;
+      padding-block: .3rem .85rem;
+      padding-inline: .18rem;
+      scroll-padding-inline: .18rem;
+      align-items: start;
+    }
+    .work-rail > * { min-width: 0; scroll-snap-align: start; }
+    .work-rail.dragging { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+    .work-rail.dragging * { cursor: grabbing; }
+    .work-rail .gallery-card { align-content: start; justify-items: center; text-align: center; }
+    .work-rail .work-title { font-size: clamp(.86rem, 1.22vw, 1.05rem); line-height: 1.4; }
+    .design-media { display: grid; width: 100%; place-items: center; }
+    .design-media img {
+      width: auto;
+      max-width: 100%;
+      max-height: clamp(19rem, 64svh, 40rem);
+      object-fit: contain;
+    }
+    .work-rail .design-media { aspect-ratio: var(--tile-ratio, 3/4); min-height: 0; }
+    .work-rail .design-media > img {
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      min-height: 0;
+      object-fit: contain;
+    }
+    .work-rail[data-kind="poster"] { --tile-ratio: 9/14; }
+    .work-rail[data-kind="packaging"] { --tile-ratio: 1/1.06; }
+    .work-rail[data-kind="amazon"] { --tile-ratio: 1; --tile-width: max(10rem, calc((100% - 3 * var(--rail-gap)) / 4)); }
+    .work-rail[data-kind="amazon"] .amazon-white-cover img { width: 82%; height: 82%; }
+    .work-rail[data-kind="ip"] {
+      --tile-width: min(84vw, 60rem);
+      --tile-ratio: 16/9;
+      padding-inline: max(.2rem, calc((100% - var(--tile-width)) / 2));
+      scroll-padding-inline: 0;
+    }
+    .work-rail[data-kind="ip"] > * { scroll-snap-align: center; }
+    .work-rail[data-kind="logos"] { --tile-ratio: 1; }
+    .work-rail[data-kind="art"] { --tile-ratio: 4/3; }
+    .logo-badge {
+      display: grid;
+      place-items: center;
+      width: min(100%, 12.5rem);
+      aspect-ratio: 1;
+      padding: clamp(1rem, 2.5vw, 2.1rem);
+      border-radius: 50%;
+      background: #f4f1eb;
+      box-shadow: 0 .4rem 1.2rem rgb(4 8 16 / .16);
+    }
+    .logo-badge img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+    .viewer-stage { flex: 1; min-height: 0; display: grid; place-items: center; }
+    .viewer-stage > div:not(.logo-badge) { width: 100%; height: 100%; min-height: 0; }
+    .viewer-stage img { width: 100%; height: 100%; object-fit: contain; }
+    .viewer-stage .logo-badge { width: min(90%, 64dvh, 35rem); padding: clamp(1.5rem, 7vw, 6rem); }
+    .viewer h2 { font-size: clamp(1.2rem, 3vw, 2.2rem); line-height: 1.35; }
+    .viewer-actions { display: flex; gap: .45rem; flex-wrap: wrap; justify-content: flex-end; }
+    .viewer-stage.is-zoomed { display: block; overflow: auto; }
+    .viewer-stage.is-zoomed > div:not(.logo-badge) { width: max(110rem, 130%); height: auto; }
+    .viewer-stage.is-zoomed img { height: auto; }
+    .case-study {
+      width: min(100%, 74rem);
+      margin-inline: auto;
+      padding-block: clamp(.7rem, 3vh, 2rem) 2rem;
+      color: var(--moon);
+    }
+    .case-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(9rem, .57fr);
+      align-items: center;
+      gap: clamp(1.2rem, 7vw, 6.2rem);
+      padding: clamp(1rem, 4.2vw, 3.9rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: linear-gradient(122deg, rgb(18 27 50 / .94), rgb(16 26 51 / .71) 62%, rgb(36 56 114 / .55));
+    }
+    .case-kicker {
+      color: #b5cafe;
+      font-size: .86rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      margin-bottom: .65rem;
+    }
+    .case-intro h3, .case-section h3 { line-height: 1.2; }
+    .case-intro h3 { font-size: clamp(2rem, 4.75vw, 4rem); }
+    .case-intro .case-lede { margin-top: 1rem; max-width: 36rem; color: var(--muted); font-size: clamp(.98rem, 1.6vw, 1.16rem); }
+    .case-intro .case-cover {
+      width: min(100%, 12.5rem);
+      justify-self: center;
+      filter: drop-shadow(0 .8rem 1.65rem rgb(4 8 20 / .44));
+    }
+    .case-cover img { aspect-ratio: 780/1688; height: auto; border-radius: .85rem; }
+    .case-cover figcaption { margin-top: .5rem; color: var(--muted); font-size: .8rem; text-align: center; }
+    .case-access {
+      display: flex;
+      align-items: center;
+      gap: clamp(.65rem, 2vw, 1.2rem);
+      margin-top: 1.3rem;
+      color: var(--muted);
+    }
+    .case-access img { width: clamp(6.45rem, 12vw, 8rem); height: auto; border-radius: .5rem; background: white; }
+    .case-access strong { display: block; color: var(--moon); font-size: 1rem; margin-bottom: .2rem; }
+    .case-access p { font-size: .88rem; }
+    .case-jumps, .case-modes { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .case-jumps { margin-top: 1.25rem; }
+    .case-section { margin-top: clamp(2.5rem, 6.5vw, 5.5rem); scroll-margin-top: 2.2rem; }
+    .case-section h3 { font-size: clamp(1.65rem, 3.6vw, 2.85rem); }
+    .case-section h4 { font-size: clamp(1.03rem, 1.65vw, 1.25rem); margin: 0; }
+    .case-section > p { color: var(--muted); max-width: 56rem; margin-top: .75rem; }
+    .case-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.15rem;
+    }
+    .case-note {
+      border-top: 1px solid rgb(181 202 254 / .5);
+      padding: .9rem 1rem 1rem;
+      background: rgb(10 15 28 / .73);
+    }
+    .case-note p { margin-top: .5rem; color: var(--muted); }
+    .case-diagrams { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-block: 1.3rem 1.65rem; }
+    .case-diagrams .gallery-card { align-content: start; }
+    .case-diagrams .design-media {
+      aspect-ratio: 4/3;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      overflow: hidden;
+      background: rgb(10 15 28 / .68);
+    }
+    .case-diagrams img { width: 100%; height: 100%; object-fit: contain; }
+    .case-study .work-description { font-size: .86rem; font-weight: 400; line-height: 1.5; }
+    .case-feature {
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      padding: clamp(.85rem, 2.5vw, 1.65rem);
+      background: rgb(10 15 28 / .72);
+    }
+    .case-modes .filter[aria-pressed="true"] { color: #0c1932; background: #b5cafe; border-color: #b5cafe; }
+    .case-path { margin-top: .85rem; color: var(--muted); }
+    .case-screen-rail { margin-top: .8rem; }
+    .work-rail[data-kind="app"] { --tile-width: clamp(9.5rem, 18vw, 13.25rem); --tile-ratio: 780/1688; }
+    .work-rail[data-kind="app"] .design-media { border-radius: .68rem; overflow: hidden; }
+    .case-status {
+      margin-top: 1.05rem;
+      border-left: 2px solid #b5cafe;
+      padding: .7rem .95rem;
+      background: rgb(10 15 28 / .7);
+      color: var(--muted);
+    }
+    .case-status strong { color: var(--moon); }
+    .video-gallery { display: grid; gap: clamp(1.5rem, 4vw, 3.25rem); width: min(100%, 67rem); margin-inline: auto; }
+    .video-gallery video { aspect-ratio: 16/9; object-fit: contain; background: #090d17; }
+    .video-gallery figcaption { margin-top: .6rem; }
+    .douyin-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: clamp(.8rem, 3vw, 1.55rem);
+      padding: clamp(.8rem, 2.5vw, 1.5rem);
+      border: 1px solid var(--line);
+      border-radius: .7rem;
+      background: rgb(10 15 28 / .72);
+    }
+    .douyin-card img { width: clamp(7rem, 17vw, 9rem); height: auto; border-radius: .45rem; }
+    .douyin-card h3 { font-size: 1.1rem; }
+    .douyin-card p { margin-top: .3rem; color: var(--muted); }
+    @media (max-width: 720px) {
+      .exhibit-toolbar { grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; }
+      .exhibit-toolbar > .close-panel { grid-column: 2; grid-row: 1; }
+      .exhibit-toolbar > .filters { grid-column: 1 / -1; grid-row: 2; }
+      .header .profile-nav { display: none; }
+      .hero { padding-top: 6.2rem; }
+      .hero-center h1 { font-size: clamp(4.3rem, 16.5vw, 8rem); }
+      .screen {
+        padding-block-end: 4.4rem;
+        padding-block-start: max(4.4rem, calc(var(--nav-height) + env(safe-area-inset-top) + 1rem));
+      }
+      .about-layout, .list-layout { grid-template-columns: 1fr; gap: 1.75rem; }
+      .portrait { width: min(100%, 19.5rem); }
+      .background-credit { display: none; }
+      .case-intro { grid-template-columns: 1fr; }
+      .case-intro .case-cover { width: min(100%, 11rem); }
+      .case-columns { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .header .work-nav { gap: 0; }
+      .header .nav-button { font-size: .77rem; padding-inline: .37rem; }
+      .footer { align-items: start; flex-direction: column; gap: .65rem; }
+      .footer .nav-button { padding-inline: .45rem; }
+      .skills-layout { grid-template-columns: 1fr; }
+      .filter { padding-inline: .65rem; font-size: .8rem; }
+      .filters { gap: .38rem; }
+      .filter { min-height: 2.25rem; }
+      .exhibit-nav { margin-bottom: .45rem; }
+      .exhibit-nav a, .exhibit-nav button { min-height: 2rem; font-size: .76rem; }
+      .case-diagrams { grid-template-columns: 1fr; }
+      .viewer:has(#viewer-scale:not([hidden])) .panel-top { flex-wrap: wrap; }
+      .module { line-height: 1.25; }
+      .module span { width: 2.15em; }
+      .painting, .painting video { background-position: 60% center; object-position: 60% center; }
+    }
+    @media (max-height: 560px) and (orientation: landscape) {
+      .hero { padding-top: 4.6rem; }
+      .hero-center { padding-block: .75rem; }
+      .hero-center h1 { font-size: clamp(3.35rem, 11vh, 6rem); }
+      .explore { margin-top: .85rem; min-height: 2.75rem; }
+      .module { width: 3.3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; }
+      .scroll-ready .screen-content:not(.visible) { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#about">跳到个人介绍</a>
+  <div class="backdrop" aria-hidden="true">
+    <div class="painting">
+      <video id="background" src="assets/starry-night-loop.mp4" poster="assets/starry-night.webp" muted loop playsinline preload="auto" tabindex="-1"></video>
+    </div>
+  </div>
+  <div class="film-wash" aria-hidden="true"></div>
+  <header class="header arrive">
+    <nav class="work-nav" aria-label="顶部作品导航">
+      <button type="button" class="nav-button" data-module="design" aria-haspopup="dialog">设计作品</button>
+      <button type="button" class="nav-button" data-module="video" aria-haspopup="dialog">视频剪辑</button>
+      <button type="button" class="nav-button" data-module="operations" aria-haspopup="dialog">运营思路</button>
+    </nav>
+    <div class="header-end">
+      <nav class="profile-nav" aria-label="介绍章节">
+        <a class="jump-link" href="#about">关于我</a>
+        <a class="jump-link" href="#experience">工作经历</a>
+        <a class="jump-link" href="#skills">技能</a>
+        <a class="jump-link" href="#strengths">个人优势</a>
+      </nav>
+      <a class="home-link" href="#top">回首页</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-center">
+        <h1 class="arrive" id="hero-title" tabindex="-1" style="--delay:.57s">吴成城</h1>
+        <p class="hero-caption arrive" style="--delay:.78s"><span>个人作品集</span><span lang="en">Selected Works</span></p>
+        <a class="explore arrive" href="#about" style="--delay:.96s">下滑查看个人介绍</a>
+      </div>
+      <div class="hero-base wide arrive" style="--delay:1.07s">
+        <nav class="modules" aria-label="作品分类">
+          <button type="button" class="module" data-module="design" aria-haspopup="dialog"><span>设计作品</span></button>
+          <button type="button" class="module" data-module="video" aria-haspopup="dialog"><span>视频剪辑</span></button>
+          <button type="button" class="module" data-module="operations" aria-haspopup="dialog"><span>运营思路</span></button>
+        </nav>
+        <p class="background-credit">背景 · 梵高《星月夜》</p>
+      </div>
+    </section>
+
+    <section class="screen" id="about" aria-labelledby="about-title">
+      <div class="screen-content about-layout">
+        <div class="about-copy">
+          <p class="section-kicker" lang="en">About Me</p>
+          <h2 id="about-title" tabindex="-1">关于我</h2>
+          <p class="lede">我是吴成城，毕业于西安工程大学美术学专业（新媒体设计方向）。我有三年多设计、内容制作与运营经历，从酒店软装、企业新闻和活动影像，做到品牌包装、农产品电商视觉与新媒体运营。</p>
+          <div class="ai-profile">
+            <h3>从需求到成品</h3>
+            <p>我会先弄清产品卖点和传播场景，再确定画面与内容。实拍素材不足时，我用 AI 探索构图、补充商用视觉或重构场景，由我判断哪些结果适合品牌、核对产品细节，并跟进修图、打样或上线交付。</p>
+          </div>
+          <nav class="profile-jumps" aria-label="更多个人介绍">
+            <a class="jump-link" href="#experience">工作经历</a>
+            <a class="jump-link" href="#skills">技能与工具</a>
+            <a class="jump-link" href="#strengths">个人优势</a>
+          </nav>
+        </div>
+        <figure class="portrait">
+          <img src="assets/studio-portrait.png" alt="吴成城的黑白半身肖像" loading="lazy" width="1440" height="2560">
+          <figcaption>吴成城</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="screen" id="experience" aria-labelledby="experience-title">
+      <div class="screen-content list-layout">
+        <div>
+          <p class="section-kicker" lang="en">Experience</p>
+          <h2 id="experience-title">工作经历</h2>
+        </div>
+        <dl class="detail-list experience-list">
+          <div>
+            <dt>山西丰和立农业科技有限公司</dt>
+            <dd class="history-meta">2024.11–2026.11 · 新媒体运营（视觉设计方向）</dd>
+            <dd>参与企业视觉更新和品牌 IP、包装设计，负责电商店铺视觉和推广内容，并跟进打样与制作。</dd>
+          </div>
+          <div>
+            <dt>山西鹏飞集团</dt>
+            <dd class="history-meta">2023.08–2024.10 · 新媒体运营</dd>
+            <dd>负责集团活动拍摄、剪辑与新闻素材整合，独立制作新闻联播节目，同时完成节日、节气及主题海报。</dd>
+          </div>
+          <div>
+            <dt>深圳 YANG 设计集团</dt>
+            <dd class="history-meta">2022.07–2023.02 · 软装设计师助理</dd>
+            <dd>参与酒店软装方案、材料选型和厂商对接，协助推进酒店挂画与壁画项目。</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="screen" id="skills" aria-labelledby="skills-title">
+      <div class="screen-content skills-layout">
+        <header>
+          <p class="section-kicker" lang="en">Skills &amp; Tools</p>
+          <h2 id="skills-title">技能与工具</h2>
+        </header>
+        <section class="tools-column" aria-labelledby="abilities-title">
+          <h3 id="abilities-title">个人能力</h3>
+          <dl class="detail-list">
+            <div><dt>品牌与电商视觉</dt><dd>基于手绘、构图与色彩基础，完成品牌 IP、包装与 3D 效果图，以及商品主图、详情页和直播物料。</dd></div>
+            <div><dt>媒体内容与运营</dt><dd>从选题和脚本策划到活动拍摄、剪辑及公众号排版，推进企业与产品宣传内容交付。</dd></div>
+            <div><dt>AI 工作流</dt><dd>组合不同工具辅助文案、脚本、商业视觉和视频创意，整理提示词与常用流程，完成视觉审核与交付。</dd></div>
+          </dl>
+        </section>
+        <section class="tools-column" aria-labelledby="tools-title">
+          <h3 id="tools-title">掌握的工具</h3>
+          <dl class="detail-list">
+            <div><dt>设计与影像</dt><dd>Photoshop · Illustrator · Blender · Premiere Pro · 剪映</dd></div>
+            <div><dt>AI 制作</dt><dd>ChatGPT · Gemini · Claude · Midjourney · Codex · 即梦 · DeepSeek Harness</dd></div>
+            <div><dt>协作与知识整理</dt><dd>WPS · 秀米 · Obsidian</dd></div>
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" id="strengths" aria-labelledby="strengths-title">
+      <div class="screen-content list-layout">
+        <div>
+          <p class="section-kicker" lang="en">Working Approach</p>
+          <h2 id="strengths-title">个人优势</h2>
+        </div>
+        <dl class="detail-list">
+          <div><dt>逻辑清晰</dt><dd>先明确目标与要求，将复杂问题拆解为具体步骤，梳理信息和任务之间的关系。</dd></div>
+          <div><dt>认真负责</dt><dd>重视工作细节与交付质量，主动检查内容是否准确、结果是否符合要求，发现问题后持续跟进与修改。</dd></div>
+          <div><dt>持续探索</dt><dd>在实际任务中尝试、验证和调整 AI 工具与新方法，逐步积累可以复用的经验与工作流程。</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wide">
+    <span>吴成城 · 个人作品集</span>
+    <nav aria-label="页尾作品导航">
+      <button type="button" class="nav-button" data-module="design" aria-haspopup="dialog">设计作品</button>
+      <button type="button" class="nav-button" data-module="video" aria-haspopup="dialog">视频剪辑</button>
+      <button type="button" class="nav-button" data-module="operations" aria-haspopup="dialog">运营思路</button>
+      <a class="home-link" href="#top">回到首页</a>
+    </nav>
+  </footer>
+
+  <dialog class="module-panel" id="module-panel" aria-labelledby="panel-title">
+    <div class="panel-inner">
+      <nav class="exhibit-nav" aria-label="展厅导航">
+        <a class="jump-link" href="#top">首页</a>
+        <a class="jump-link" href="#about">个人介绍</a>
+        <button type="button" class="nav-button" data-module="design">设计作品</button>
+        <button type="button" class="nav-button" data-module="video">视频剪辑</button>
+        <button type="button" class="nav-button" data-module="operations">运营思路</button>
+      </nav>
+      <div class="panel-top exhibit-toolbar">
+        <div><h2 id="panel-title" tabindex="-1"></h2><p class="panel-credit" id="panel-credit"></p></div>
+        <div class="filters" id="panel-filters" role="group" aria-label="作品分类筛选" hidden></div>
+        <button type="button" class="close-panel" autofocus>关闭</button>
+      </div>
+      <div id="panel-body"></div>
+    </div>
+  </dialog>
+  <template id="video-works">
+    <div class="video-gallery">
+      <aside class="douyin-card" aria-labelledby="douyin-title">
+        <img src="assets/video-portfolio/douyin-profile-code.png" alt="落榜的美术生的抖音个人主页码" width="820" height="820">
+        <div>
+          <h3 id="douyin-title">抖音 · 落榜的美术生</h3>
+          <p>打开抖音扫一扫，进入我的主页。</p>
+          <p>抖音号 1052598241</p>
+        </div>
+      </aside>
+      <figure>
+        <video src="assets/video-portfolio/red-dust-inn.mp4" poster="assets/video-portfolio/red-dust-inn.webp" controls playsinline preload="metadata" aria-label="播放红尘客栈像素风短片"></video>
+        <figcaption class="work-title">《红尘客栈》 · 像素风歌词短片</figcaption>
+      </figure>
+      <figure>
+        <video src="assets/video-portfolio/taiyuan-pixel.mp4" poster="assets/video-portfolio/taiyuan-pixel.webp" controls playsinline preload="metadata" aria-label="播放太原像素风创作"></video>
+        <figcaption class="work-title">《太原》 · 像素风创作</figcaption>
+      </figure>
+    </div>
+  </template>
+  <template id="operations-case">
+    <article class="case-study" aria-labelledby="english-case-title">
+      <header class="case-intro">
+        <div>
+          <p class="case-kicker">微信小程序 · 场景英语</p>
+          <h3 id="english-case-title">成城新场景英语</h3>
+          <p class="case-lede">我从小英语成绩就不太理想，后来越来越意识到英语的重要性，也想重新学起来。看到 AI 可以协助写代码和开发小程序，我就从自己想学的办公与职场英语出发，把学习、练习和复习做进了同一个小程序。</p>
+          <div class="case-access">
+            <img src="assets/operations-english/miniprogram-code.png" alt="成城新场景词汇微信小程序码" width="800" height="800">
+            <div><strong>微信扫码体验</strong><p>也可在微信搜一搜「成城新场景词汇」</p></div>
+          </div>
+          <nav class="case-jumps" aria-label="英语小程序案例章节">
+            <button type="button" class="filter" data-case-section="english-motivation">为什么做</button>
+            <button type="button" class="filter" data-case-section="english-prototype">功能与原型</button>
+            <button type="button" class="filter" data-case-section="english-delivery">开发与落地</button>
+          </nav>
+        </div>
+        <figure class="case-cover">
+          <img src="assets/operations-english/01-home.webp" alt="工作英语首页，包含场景入口、学习进度和独立练习" width="780" height="1688">
+          <figcaption>原工程预览 · 学习首页</figcaption>
+        </figure>
+      </header>
+
+      <section class="case-section" id="english-motivation" aria-labelledby="english-motivation-title">
+        <h3 id="english-motivation-title" tabindex="-1">为什么做成小程序</h3>
+        <div class="case-columns">
+          <div class="case-note"><h4>按场景学</h4><p>把词汇放进数字办公、职场沟通等具体场景。比如学「登录界面」时，把账号、登录和创建账号放在同一课里。</p></div>
+          <div class="case-note"><h4>随手学一课</h4><p>微信里就能打开。首页给出场景入口，也能接着上一次的词卡或练习学下去。</p></div>
+          <div class="case-note"><h4>学完能复习</h4><p>词卡之后就有练习，答错会显示解释并收进错题列表，下次可以直接复习。</p></div>
+        </div>
+      </section>
+
+      <section class="case-section" id="english-prototype" aria-labelledby="english-prototype-title">
+        <h3 id="english-prototype-title" tabindex="-1">功能模块与交互原型</h3>
+        <p>先用原型图把页面跳转、进度更新和错题流向画清楚，再用工程截图核对实际界面。两张图都可以点开细看。</p>
+        <div class="case-diagrams"></div>
+        <div class="case-feature">
+          <div class="case-modes" role="group" aria-label="小程序功能模块">
+            <button type="button" class="filter" data-case-mode="lessons">课程学习</button>
+            <button type="button" class="filter" data-case-mode="practice">独立练习</button>
+            <button type="button" class="filter" data-case-mode="review">错题复习</button>
+            <button type="button" class="filter" data-case-mode="progress">学习记录</button>
+          </div>
+          <p class="case-path" aria-live="polite"></p>
+          <div class="case-screen-rail"></div>
+        </div>
+        <p>截图取自小程序原工程的浏览器预览，顶部系统栏为模拟界面。</p>
+      </section>
+
+      <section class="case-section" id="english-delivery" aria-labelledby="english-delivery-title">
+        <h3 id="english-delivery-title" tabindex="-1">从开发到落地</h3>
+        <div class="case-columns">
+          <div class="case-note"><h4>先定需求，再画原型</h4><p>从自己学英语时遇到的问题出发，优先做通「选场景、学词、答题、复习」，再明确每一步要显示什么、保存什么。</p></div>
+          <div class="case-note"><h4>用 AI 协助实现</h4><p>把首页、词卡、答题和学习记录拆成小任务，让 AI 协助编写代码。我负责界面与学习规则，并在工程预览中逐页检查。</p></div>
+          <div class="case-note"><h4>验证流程，准备体验入口</h4><p>优先核对答题反馈、错题收录与复习完成后的状态，再把小程序码和微信搜索词放进推广物料，方便别人找到入口。</p></div>
+        </div>
+        <p class="case-status"><strong>当前可查看</strong> · 界面原型、原工程运行截图和微信小程序码。</p>
+      </section>
+    </article>
+  </template>
+  <dialog class="module-panel viewer" id="work-viewer" aria-labelledby="viewer-title">
+    <div class="panel-inner">
+      <div class="panel-top">
+        <h2 id="viewer-title"></h2>
+        <div class="viewer-actions">
+          <button type="button" class="filter" id="viewer-scale" aria-pressed="false" hidden>放大阅读</button>
+          <button type="button" class="close-panel" autofocus>返回作品列表</button>
+        </div>
+      </div>
+      <div class="viewer-stage"><div id="viewer-art"><img id="viewer-image" alt=""></div></div>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const background = document.getElementById("background");
+      const hero = document.getElementById("top");
+      const explore = document.querySelector(".explore");
+      const panel = document.getElementById("module-panel");
+      const panelTitle = document.getElementById("panel-title");
+      const panelBody = document.getElementById("panel-body");
+      const panelFilters = document.getElementById("panel-filters");
+      const panelCredit = document.getElementById("panel-credit");
+      const viewer = document.getElementById("work-viewer");
+      const viewerArt = document.getElementById("viewer-art");
+      const viewerImage = document.getElementById("viewer-image");
+      const viewerTitle = document.getElementById("viewer-title");
+      const viewerScale = document.getElementById("viewer-scale");
+      const viewerStage = viewerArt.parentElement;
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      const pointer = matchMedia("(hover: hover) and (pointer: fine)");
+      const moduleTitles = { design: "设计作品", video: "视频剪辑", operations: "运营思路" };
+      const paintings = {
+        design: "罗讷河上的星夜",
+        operations: "夜间露天咖啡座",
+        video: "麦田群鸦"
+      };
+      const galleries = {
+        design: {
+          "海报设计": [
+            ["design-works/work-05-01.webp","田间叙事 · 晨间田野",null,877,1560],
+            ["design-works/work-05-02.webp","田间叙事 · 摸一把土",null,877,1560],
+            ["design-works/work-05-03.webp","田间叙事 · 风从田里过",null,877,1560],
+            ["design-works/work-05-04.webp","田间叙事 · 秋收",null,877,1560],
+            ["design-works/work-05-05.webp","田间叙事 · 归家",null,877,1560],
+            ["design-works/work-06-01.webp","鲜食主视觉 · 紫葡萄",null,1049,1499],
+            ["design-works/work-06-02.webp","鲜食主视觉 · 彩甜糯玉米",null,1049,1499],
+            ["design-works/work-06-03.webp","鲜食主视觉 · 三色彩椒",null,1049,1499],
+            ["design-works/work-06-04.webp","鲜食主视觉 · 青梨",null,1049,1499],
+            ["design-works/work-06-05.webp","鲜食主视觉 · 莲藕",null,1055,1491],
+            ["design-works/work-07-01.webp","丰物志 · 晋北小米",null,1086,1448],
+            ["design-works/work-07-02.webp","丰物志 · 彩甜糯玉米",null,1086,1448],
+            ["design-works/work-07-03.webp","丰物志 · 红高粱醋",null,1086,1448],
+            ["design-works/work-08-01.webp","秋收风物店 · 主视觉",null,1086,1448],
+            ["design-works/work-08-02.webp","秋收风物店 · 秋田里的一穗秋色",null,1086,1448],
+            ["design-works/work-08-03.webp","秋收风物店 · 秋收三味",null,1086,1448],
+            ["design-works/work-08-04.webp","秋收风物店 · 复古试营业",null,1086,1448]
+          ],
+          "包装设计": [
+            ["design-works/work-09-01.webp","彩甜糯玉米 · 礼盒包装",null,1448,1086],
+            ["design-works/work-09-02.webp","彩甜糯玉米 · 立袋包装",null,852,1560],
+            ["design-works/work-09-03.webp","彩甜糯玉米 · 礼盒陈列",null,1560,878],
+            ["design-works/work-09-04.webp","彩甜糯玉米 · 包装平铺",null,1560,878],
+            ["design-works/work-10-01.webp","杂粮立袋 · 黄小米",null,1122,1402],
+            ["design-works/work-10-02.webp","杂粮立袋 · 绿豆",null,1122,1402],
+            ["design-works/work-10-03.webp","杂粮立袋 · 红小豆",null,1122,1402],
+            ["design-works/work-10-04.webp","杂粮立袋 · 黑豆",null,1122,1402],
+            ["design-works/work-11-01.webp","鲜食标签 · 甜玉米",null,1122,1402],
+            ["design-works/work-11-02.webp","鲜食标签 · 西红柿",null,1122,1402],
+            ["design-works/work-11-03.webp","鲜食标签 · 彩椒",null,1122,1402],
+            ["design-works/work-11-04.webp","鲜食标签 · 青梨",null,1024,1536],
+            ["design-works/work-11-05.webp","鲜食标签 · 紫皮葡萄",null,1024,1536],
+            ["design-works/work-11-06.webp","鲜食标签 · 柑橘",null,1024,1536]
+          ],
+          "亚马逊主图": [
+            ["design-works/work-12-01.webp","浴室收纳架 · 主图",null,1560,1560],
+            ["design-works/work-12-02.webp","浴室收纳架 · 款式展示",null,1560,1560],
+            ["design-works/work-12-03.webp","浴室收纳架 · 尺寸说明",null,1560,1560],
+            ["design-works/work-12-04.webp","浴室收纳架 · 功能总览",null,1560,1560],
+            ["design-works/work-12-05.webp","浴室收纳架 · 收纳细节",null,1560,1560],
+            ["design-works/work-12-06.webp","浴室收纳架 · 安装说明",null,1560,1560],
+            ["design-works/work-12-07.webp","浴室收纳架 · 不同场景",null,1560,1560],
+            ["design-works/work-13-01.webp","无线扫雪机 · 白底主图",null,1560,1560],
+            ["design-works/work-13-02.webp","无线扫雪机 · 使用场景",null,1560,1560],
+            ["design-works/work-13-03.webp","无线扫雪机 · 产品尺寸",null,1560,1560],
+            ["design-works/work-13-04.webp","无线扫雪机 · 螺旋绞龙",null,1560,1560],
+            ["design-works/work-13-05.webp","无线扫雪机 · 握把细节",null,1560,1560],
+            ["design-works/work-13-06.webp","无线扫雪机 · 电池与电量显示",null,1560,1560],
+            ["design-works/work-13-07.webp","无线扫雪机 · 手动铲雪对比",null,1560,1560],
+            ["design-works/work-14-01.webp","旋转休闲椅 · 白底主图",null,1560,1560],
+            ["design-works/work-14-02.webp","旋转休闲椅 · 室内场景",null,1560,1560],
+            ["design-works/work-14-03.webp","旋转休闲椅 · 产品尺寸",null,1560,1560],
+            ["design-works/work-14-04.webp","旋转休闲椅 · 面料细节",null,1560,1560],
+            ["design-works/work-14-05.webp","旋转休闲椅 · 坐姿支撑",null,1560,1560],
+            ["design-works/work-14-06.webp","旋转休闲椅 · 旋转底座",null,1560,1560],
+            ["design-works/work-14-07.webp","旋转休闲椅 · 使用场景",null,1560,1560],
+            ["design-works/work-15-01.webp","佛龛柜 · 白底主图",null,1560,1560],
+            ["design-works/work-15-02.webp","佛龛柜 · 供奉场景",null,1560,1560],
+            ["design-works/work-15-03.webp","佛龛柜 · 整体尺寸",null,1560,1560],
+            ["design-works/work-15-04.webp","佛龛柜 · 分层供台",null,1560,1560],
+            ["design-works/work-15-05.webp","佛龛柜 · 下柜收纳",null,1560,1560],
+            ["design-works/work-15-06.webp","佛龛柜 · 外观细节",null,1560,1560],
+            ["design-works/work-15-07.webp","佛龛柜 · 家居场景",null,1560,1560]
+          ],
+          "IP 设计": [
+            ["ip-design/page-01.webp","封面",null,1680,945],
+            ["ip-design/page-02.webp","企业形象与灵感来源",null,1680,945],
+            ["ip-design/page-03.webp","平面四视图",null,1680,945],
+            ["ip-design/page-04.webp","平面动作延展",null,1680,945],
+            ["ip-design/page-05.webp","农业穿搭",null,1680,945],
+            ["ip-design/page-06.webp","十八款表情包",null,1680,945],
+            ["ip-design/page-07.webp","3D 四视图",null,1680,945],
+            ["ip-design/page-08.webp","3D 动作与穿搭延展",null,1680,945],
+            ["ip-design/page-09.webp","3D 场景·暮色育苗",null,1680,945],
+            ["ip-design/page-10.webp","周边延展·窗边小物",null,1680,945],
+            ["ip-design/page-12.webp","周边延展·绿色俯拍",null,1680,945]
+          ],
+          "标志设计": [
+            ["design-works/work-16-01.webp","折山咖啡",null,538,743],
+            ["design-works/work-16-02.webp","留白书屋",null,435,623],
+            ["design-works/work-16-03.webp","沐光新能",null,617,414],
+            ["design-works/work-16-04.webp","声浪黑胶",null,456,634],
+            ["design-works/work-16-05.webp","闻木香氛",null,436,614],
+            ["design-works/work-16-06.webp","芯源微电",null,684,421],
+            ["design-works/work-16-07.webp","锦里食肆",null,445,655],
+            ["design-works/work-16-08.webp","泥火陶社",null,435,585],
+            ["design-works/work-16-09.webp","泽润医疗",null,515,442],
+            ["design-works/work-17-01.webp","栖云茶事",null,408,500],
+            ["design-works/work-17-02.webp","觅境 Salon",null,608,418],
+            ["design-works/work-17-03.webp","银匠金工",null,684,262],
+            ["design-works/work-17-04.webp","闻山",null,629,420],
+            ["design-works/work-17-05.webp","素笺集",null,342,456],
+            ["design-works/work-17-06.webp","滴答腕表",null,439,602],
+            ["design-works/work-17-07.webp","沐野皂坊",null,404,415],
+            ["design-works/work-17-08.webp","绾青丝 Atelier",null,645,417],
+            ["design-works/work-17-09.webp","器物美学",null,701,266],
+            ["design-works/work-18-01.webp","怪兽汉堡",null,472,682],
+            ["design-works/work-18-02.webp","旷野营地",null,441,675],
+            ["design-works/work-18-03.webp","鲸跃海洋",null,453,685],
+            ["design-works/work-18-04.webp","奇点潮玩",null,445,716],
+            ["design-works/work-18-05.webp","筋道制面",null,434,621],
+            ["design-works/work-18-06.webp","熬夜书店",null,576,564],
+            ["design-works/work-18-07.webp","爪印星球",null,517,611],
+            ["design-works/work-18-08.webp","放青松",null,388,590],
+            ["design-works/work-18-09.webp","摸鱼茶铺",null,493,564]
+          ]
+        },
+        art: {
+          "油画": [[19, "毕业创作《路口》"], [20, "《路口》细节与过程"], [22, "油画习作"]],
+          "水彩": [[21, "水彩人物与头像"]],
+          "素描": [[23, "人物素描与头像练习"]],
+          "数字插画": [[24, "《元宇宙的狂想》第一组"], [25, "《元宇宙的狂想》第二组"]]
+        }
+      };
+      const englishModes = {
+        lessons: {
+          title: "课程学习路径",
+          path: "从首页选场景，进入章节和词卡。学完后做课后练习，查看结果并更新课程进度。",
+          screens: [
+            ["01-home.webp", "学习首页", "选择学习场景，或从首页继续上一次的学习。"],
+            ["02-scene.webp", "场景课程", "查看数字办公场景下的章节与词数。"],
+            ["03-chapter.webp", "展开章节", "展开「网页与账号」，选择「登录界面」等课程。"],
+            ["04-word-card.webp", "词卡学习", "查看释义、听发音，并结合场景搭配记词。"],
+            ["05-quiz-feedback.webp", "课后练习", "提交后标明正确项，解释所选答案和正确答案。"],
+            ["06-lesson-result.webp", "练习结果", "显示本轮答对题数，完成后可回到学习首页。"]
+          ]
+        },
+        practice: {
+          title: "独立练习路径",
+          path: "可以从首页直接进入独立练习，按场景和章节选范围，再对选中的课程答题。",
+          screens: [
+            ["07-practice-picker.webp", "选择练习范围", "按学习场景、章节选择课程。"],
+            ["08-independent-practice.webp", "独立答题", "在选定的范围内完成场景题。"]
+          ]
+        },
+        review: {
+          title: "错题复习路径",
+          path: "答错的题进入「复习」。从错题列表开始练习，答对后从待复习列表移出。",
+          screens: [
+            ["09-wrong-answers.webp", "错题列表", "集中查看待复习的题目并开始练习。"],
+            ["11-review-cleared.webp", "复习完成", "待复习数量归零时，界面显示完成状态。"]
+          ]
+        },
+        progress: {
+          title: "学习记录与续学",
+          path: "完成课程后可在学习记录查看进度和最近完成的内容，也可以从首页回到上次的词卡或练习。",
+          screens: [["10-study-record.webp", "学习记录", "查看各场景的课程进度和最近完成的课程。"]]
+        }
+      };
+      let frame = 0;
+      let position = [0, 0];
+      const railButtons = new WeakMap();
+
+      function syncMotion() {
+        if (reduce.matches || panel.open || document.hidden) background.pause();
+        else if (background.paused) background.play().catch(() => {});
+      }
+
+      function workCard(work, { label, logo = false, diagram = false } = {}) {
+        const [reference, title, description, width, height] = work;
+        const source = typeof reference === "number"
+          ? "assets/flat-portfolio/work-" + String(reference).padStart(2, "0") + ".webp"
+          : "assets/" + reference;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "gallery-card";
+        button.setAttribute("aria-haspopup", "dialog");
+        const image = document.createElement("img");
+        if (width && height) {
+          image.width = width;
+          image.height = height;
+        }
+        image.alt = "";
+        image.loading = "lazy";
+        image.draggable = false;
+        image.src = source;
+        const caption = document.createElement("span");
+        caption.className = "work-title";
+        caption.textContent = label ?? title;
+        if (description) {
+          const summary = document.createElement("span");
+          summary.className = "work-description";
+          summary.textContent = description;
+          caption.append(summary);
+        }
+        const media = document.createElement("span");
+        media.className = "design-media";
+        if (logo) {
+          const badge = document.createElement("span");
+          badge.className = "logo-badge";
+          badge.append(image);
+          media.append(badge);
+        } else {
+          media.append(image);
+        }
+        button.append(media, caption);
+        button.addEventListener("click", () => {
+          viewerImage.src = source;
+          viewerImage.alt = title;
+          viewerTitle.textContent = title;
+          viewer.dataset.module = panel.dataset.module;
+          viewerArt.classList.toggle("logo-badge", logo);
+          viewerScale.hidden = !diagram;
+          viewerScale.textContent = "放大阅读";
+          viewerScale.setAttribute("aria-pressed", "false");
+          viewerStage.classList.remove("is-zoomed");
+          viewer.showModal();
+        });
+        return button;
+      }
+
+      function galleryFilters(names, apply) {
+        panelFilters.replaceChildren();
+        panelFilters.hidden = !names.length;
+        for (const name of names) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "filter";
+          button.textContent = name;
+          button.setAttribute("aria-pressed", String(name === "全部"));
+          button.addEventListener("click", () => {
+            for (const sibling of panelFilters.children) sibling.setAttribute("aria-pressed", String(sibling === button));
+            apply(name);
+            panelBody.scrollTop = 0;
+            requestAnimationFrame(refreshRails);
+          });
+          panelFilters.append(button);
+        }
+      }
+
+      function updateRail(rail) {
+        const { controls, previous, next, loop } = railButtons.get(rail);
+        if (!rail.clientWidth) return;
+        const limit = rail.scrollWidth - rail.clientWidth;
+        controls.hidden = limit < 4;
+        previous.disabled = !loop && rail.scrollLeft < 3;
+        next.disabled = !loop && rail.scrollLeft > limit - 3;
+      }
+
+      function refreshRails() {
+        panelBody.querySelectorAll(".work-rail").forEach(updateRail);
+      }
+
+      function enableRailDrag(rail) {
+        let drag = null;
+        let suppressClick = false;
+        rail.addEventListener("pointerdown", event => {
+          suppressClick = false;
+          if (event.pointerType === "mouse" && event.button === 0) {
+            drag = { id: event.pointerId, start: event.clientX, offset: rail.scrollLeft };
+          }
+        });
+        rail.addEventListener("pointermove", event => {
+          if (!drag || drag.id !== event.pointerId || !event.buttons) return;
+          const delta = event.clientX - drag.start;
+          if (!suppressClick && Math.abs(delta) < 8) return;
+          if (!suppressClick) {
+            suppressClick = true;
+            rail.setPointerCapture(event.pointerId);
+            rail.classList.add("dragging");
+          }
+          rail.scrollLeft = drag.offset - delta;
+          event.preventDefault();
+        });
+        for (const name of ["pointerup", "pointercancel", "lostpointercapture", "pointerleave"]) {
+          rail.addEventListener(name, event => {
+            if (!drag || event.pointerId !== drag.id || (name === "pointerleave" && suppressClick)) return;
+            drag = null;
+            rail.classList.remove("dragging");
+          });
+        }
+        rail.addEventListener("click", event => {
+          if (!suppressClick || event.detail === 0) return;
+          suppressClick = false;
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }, true);
+      }
+
+      function makeRail(title, cards, kind, { visible = 5, loop = false } = {}) {
+        const block = document.createElement("div");
+        block.className = "rail-block";
+        const heading = document.createElement("div");
+        heading.className = "rail-heading";
+        const name = document.createElement("h4");
+        name.textContent = title;
+        const controls = document.createElement("div");
+        controls.className = "rail-controls";
+        controls.setAttribute("aria-label", title + "横滑控制");
+        controls.hidden = true;
+        const rail = document.createElement("div");
+        rail.className = "work-rail";
+        rail.dataset.kind = kind;
+        rail.tabIndex = 0;
+        rail.setAttribute("role", "region");
+        rail.setAttribute("aria-label", title);
+        rail.style.setProperty("--visible", Math.min(visible, cards.length));
+        rail.append(...cards);
+
+        function move(direction) {
+          const end = rail.scrollWidth - rail.clientWidth;
+          const gap = parseFloat(getComputedStyle(rail).columnGap);
+          const step = rail.firstElementChild.getBoundingClientRect().width + gap;
+          const atEdge = direction > 0 ? rail.scrollLeft >= end - 3 : rail.scrollLeft < 3;
+          const target = loop && atEdge ? (direction > 0 ? 0 : end) : rail.scrollLeft + direction * step;
+          rail.scrollTo({ left: target, behavior: reduce.matches ? "instant" : "smooth" });
+        }
+
+        function control(label, direction) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "filter";
+          button.textContent = label;
+          button.addEventListener("click", () => move(direction));
+          return button;
+        }
+
+        const previous = control("上一项", -1);
+        const next = control("下一项", 1);
+        railButtons.set(rail, { controls, previous, next, loop });
+        controls.append(previous, next);
+        heading.append(name, controls);
+        block.append(heading, rail);
+        rail.addEventListener("scroll", () => updateRail(rail), { passive: true });
+        enableRailDrag(rail);
+        return block;
+      }
+
+      function seriesFrom(works) {
+        const series = new Map();
+        for (const work of works) {
+          const name = work[1].split(" · ")[0];
+          if (!series.has(name)) series.set(name, []);
+          series.get(name).push(work);
+        }
+        return series;
+      }
+
+      function seriesLabel(work, name) {
+        return work[1].slice(name.length + 3);
+      }
+
+      function showDesign() {
+        const exhibit = document.createElement("div");
+        exhibit.className = "design-exhibit";
+        const sections = [
+          ...Object.keys(galleries.design),
+          "美术作品"
+        ];
+        for (const category of sections) {
+          const section = document.createElement("section");
+          section.className = "design-category";
+          section.dataset.category = category;
+          const heading = document.createElement("h3");
+          heading.textContent = category;
+          const content = document.createElement("div");
+          content.className = "series-list";
+          if (category === "亚马逊主图") {
+            for (const [name, works] of seriesFrom(galleries.design[category])) {
+              const cards = works.map(work => {
+                const label = seriesLabel(work, name);
+                const card = workCard(work, { label });
+                card.classList.toggle("amazon-white-cover", label === "白底主图");
+                return card;
+              });
+              content.append(makeRail(name, cards, "amazon", { visible: 4 }));
+            }
+          } else if (category === "IP 设计") {
+            const cards = galleries.design[category].map(work => workCard(work));
+            content.append(makeRail("小种子 · 农业企业 IP 全案", cards, "ip", { visible: 1, loop: true }));
+          } else if (category === "标志设计") {
+            const logos = galleries.design[category];
+            ["图形与品牌意象", "轻奢与极简", "角色与趣味"].forEach((title, index) => {
+              const cards = logos.slice(index * 9, index * 9 + 9).map(work => workCard(work, { logo: true }));
+              content.append(makeRail(title, cards, "logos"));
+            });
+          } else if (category === "美术作品") {
+            for (const [title, works] of Object.entries(galleries.art)) {
+              content.append(makeRail(title, works.map(work => workCard(work)), "art", { visible: 3 }));
+            }
+          } else {
+            const kind = category === "海报设计" ? "poster" : "packaging";
+            for (const [title, works] of seriesFrom(galleries.design[category])) {
+              const cards = works.map(work => workCard(work, { label: seriesLabel(work, title) }));
+              content.append(makeRail(title, cards, kind));
+            }
+          }
+          section.setAttribute("aria-label", category);
+          section.append(heading, content);
+          exhibit.append(section);
+        }
+        galleryFilters(["全部", ...sections], name => {
+          exhibit.classList.toggle("is-filtered", name !== "全部");
+          for (const section of exhibit.children) section.hidden = name !== "全部" && section.dataset.category !== name;
+        });
+        panelBody.replaceChildren(exhibit);
+      }
+
+      function showOperations() {
+        galleryFilters([]);
+        panelBody.replaceChildren(document.getElementById("operations-case").content.cloneNode(true));
+        const caseStudy = panelBody.querySelector(".case-study");
+        const diagrams = caseStudy.querySelector(".case-diagrams");
+        diagrams.append(
+          workCard(["operations-english/prototype-flow.webp", "界面原型与交互逻辑", "查看页面跳转、保存进度和错题回流。", 3840, 3650], { diagram: true }),
+          workCard(["operations-english/engineering-overview.webp", "原工程界面总览", "用实际运行的页面核对学习、练习和复习路径。", 2334, 1978], { diagram: true })
+        );
+        const modeButtons = [...caseStudy.querySelectorAll("[data-case-mode]")];
+        const pathLabel = caseStudy.querySelector(".case-path");
+        const screenRail = caseStudy.querySelector(".case-screen-rail");
+
+        function showMode(key) {
+          const mode = englishModes[key];
+          for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.caseMode === key));
+          pathLabel.textContent = mode.path;
+          const cards = mode.screens.map(([file, title, description]) =>
+            workCard(["operations-english/" + file, title, description, 780, 1688])
+          );
+          screenRail.replaceChildren(makeRail(mode.title, cards, "app"));
+          requestAnimationFrame(refreshRails);
+        }
+
+        for (const button of modeButtons) button.addEventListener("click", () => showMode(button.dataset.caseMode));
+        for (const button of caseStudy.querySelectorAll("[data-case-section]")) {
+          button.addEventListener("click", () => {
+            const section = document.getElementById(button.dataset.caseSection);
+            section.scrollIntoView({ block: "start", behavior: reduce.matches ? "instant" : "smooth" });
+            section.querySelector("h3").focus({ preventScroll: true });
+          });
+        }
+        showMode("lessons");
+      }
+
+      function setPosition(x, y) {
+        position = [x, y];
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          root.style.setProperty("--move-x", position[0] + "px");
+          root.style.setProperty("--move-y", position[1] + "px");
+          frame = 0;
+        });
+      }
+
+      function exploreMotion(active) {
+        root.classList.toggle("exploring", active);
+        background.playbackRate = active && !reduce.matches ? .72 : 1;
+      }
+
+      document.addEventListener("visibilitychange", syncMotion);
+      reduce.addEventListener("change", event => {
+        if (event.matches) setPosition(0, 0);
+        syncMotion();
+      });
+      hero.addEventListener("pointermove", event => {
+        if (!pointer.matches || reduce.matches) return;
+        setPosition((event.clientX / innerWidth - .5) * -21, (event.clientY / innerHeight - .5) * -15);
+      }, { passive: true });
+      hero.addEventListener("pointerleave", () => setPosition(0, 0));
+      for (const event of ["pointerenter", "focus"]) explore.addEventListener(event, () => exploreMotion(true));
+      for (const event of ["pointerleave", "blur"]) explore.addEventListener(event, () => exploreMotion(false));
+
+      const screenObserver = new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      }, { threshold: .08 });
+      root.classList.add("scroll-ready");
+      document.querySelectorAll(".screen-content").forEach(section => screenObserver.observe(section));
+      const heroObserver = new IntersectionObserver(([entry]) => {
+        root.classList.toggle("reading", entry.intersectionRatio < .43);
+      }, { threshold: .43 });
+      heroObserver.observe(hero);
+
+      panelBody.addEventListener("scroll", () => {
+        panelBody.classList.toggle("scrolled", panelBody.scrollTop > 4);
+      }, { passive: true });
+
+      function openModule(module) {
+        const wasOpen = panel.open;
+        if (wasOpen && panel.dataset.module === module) return;
+        panelBody.querySelectorAll("video").forEach(video => video.pause());
+        panelTitle.textContent = moduleTitles[module];
+        panel.dataset.module = module;
+        panelCredit.textContent = "背景 · 梵高《" + paintings[module] + "》";
+        for (const button of panel.querySelectorAll("[data-module]")) {
+          if (button.dataset.module === module) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        }
+        if (module === "design") showDesign();
+        else if (module === "operations") showOperations();
+        else {
+          galleryFilters([]);
+          panelBody.replaceChildren(document.getElementById("video-works").content.cloneNode(true));
+        }
+        if (wasOpen) panelTitle.focus({ preventScroll: true });
+        else panel.showModal();
+        panelBody.scrollTop = 0;
+        panelBody.classList.remove("scrolled");
+        requestAnimationFrame(refreshRails);
+        syncMotion();
+      }
+
+      document.querySelectorAll("[data-module]").forEach(button => {
+        button.addEventListener("click", () => openModule(button.dataset.module));
+      });
+      panel.querySelectorAll(".exhibit-nav a").forEach(link => {
+        link.addEventListener("click", event => {
+          event.preventDefault();
+          const destination = document.querySelector(link.hash);
+          panel.close();
+          if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+          destination.scrollIntoView();
+          destination.querySelector("h1, h2").focus({ preventScroll: true });
+        });
+      });
+      window.addEventListener("resize", refreshRails);
+      panelBody.addEventListener("play", event => {
+        if (!(event.target instanceof HTMLVideoElement)) return;
+        panelBody.querySelectorAll("video").forEach(video => {
+          if (video !== event.target) video.pause();
+        });
+      }, true);
+      viewerScale.addEventListener("click", () => {
+        const zoomed = viewerStage.classList.toggle("is-zoomed");
+        viewerScale.textContent = zoomed ? "适合窗口" : "放大阅读";
+        viewerScale.setAttribute("aria-pressed", String(zoomed));
+        viewerStage.scrollTo(0, 0);
+      });
+      for (const dialog of [panel, viewer]) {
+        dialog.querySelector(".close-panel").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("click", event => {
+          if (event.target === dialog) dialog.close();
+        });
+      }
+      panel.addEventListener("close", () => {
+        if (panel.open) return;
+        panelBody.querySelectorAll("video").forEach(video => video.pause());
+        panelBody.replaceChildren();
+        syncMotion();
+      });
+      background.muted = true;
+      syncMotion();
+    })();
+  </script>
+</body>
+</html>
